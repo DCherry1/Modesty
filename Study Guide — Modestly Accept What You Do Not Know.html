@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Guide — Modestly Accept What You Do Not Know</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --fg:#111;
+    --muted:#555;
+    --accent:#0b5fff;
+    --card:#f5f7fb;
+    --border:#e5e8f0;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--fg);
+    background:var(--bg);
+  }
+  header{
+    position:sticky; top:0; z-index:2;
+    background:var(--bg);
+    border-bottom:1px solid var(--border);
+    padding:14px 18px;
+  }
+  header h1{margin:0; font-size:20px}
+  header p{margin:6px 0 0; color:var(--muted); font-size:16px}
+  .wrap{display:grid; grid-template-columns: 320px 1fr; min-height:calc(100vh - 70px)}
+  nav{
+    border-right:1px solid var(--border);
+    padding:14px;
+    overflow:auto;
+  }
+  nav .search{position:sticky; top:0; background:var(--bg); padding-bottom:8px}
+  #q{width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:10px; font-size:16px}
+  ul{list-style:none; padding:0; margin:12px 0 60px}
+  li{margin:6px 0}
+  a.navlink{
+    display:block; padding:8px 10px; border-radius:10px; text-decoration:none; color:var(--fg);
+    border:1px solid var(--border); background:white;
+  }
+  a.navlink small{display:block; color:var(--muted)}
+  a.navlink:hover{border-color:var(--accent)}
+  main{padding:20px; overflow:auto; background:linear-gradient(180deg, var(--bg), #fafbff)}
+  section.card{
+    background:var(--card); border:1px solid var(--border); border-radius:16px; padding:18px; margin:16px auto;
+    max-width:1000px;
+  }
+  h2{margin:0 0 8px; font-size:22px}
+  h3{margin:14px 0 6px; font-size:18px}
+  .meta{color:var(--muted); font-size:16px; margin-bottom:10px}
+  .grid{display:grid; grid-template-columns:1fr; gap:12px}
+  .block{background:white; border:1px solid var(--border); border-radius:12px; padding:14px}
+  .scripture{white-space:pre-wrap; border-left:4px solid var(--accent); padding-left:12px; font-size:16px; background:#fff}
+  .app{font-weight:bold; text-decoration: underline; font-style: italic;}
+  .footer{color:var(--muted); font-size:16px; text-align:center; margin:40px 0}
+  .badge{display:inline-block; border:1px solid var(--border); padding:2px 8px; border-radius:20px; background:#fff; font-size:16px; color:var(--muted)}
+  .toc{font-size:16px; color:var(--muted)}
+  .ref a{color:var(--accent); text-decoration:none}
+  .ref{font-size:16px; color:var(--muted); margin-top:6px}
+  .sticky-bottom{position:sticky; bottom:0; background:var(--bg); padding:8px 0 0; border-top:1px dashed var(--border)}
+  @media (max-width: 960px){
+    .wrap{grid-template-columns:1fr}
+    nav{border-right:none; border-bottom:1px solid var(--border)}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Modestly Accept What You Do Not Know — Study Guide</h1>
+  <p>Focus: Cope with uncertainty by accepting limits, focusing on what we know, and trusting Jehovah. (Job 37:23)</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <div class="search">
+      <input id="q" placeholder="Filter paragraphs…" oninput="filterNav(this.value)" />
+      <div class="toc">Left panel lists “Paragraph X — Question”. Click to view on the right.</div>
+    </div>
+    <ul id="navlist">
+      <!-- Navigation items will be injected by JS -->
+    </ul>
+    <div class="sticky-bottom">
+      <a class="navlink" href="#review"><strong>Review Questions</strong><small>3 questions from the article</small></a>
+    </div>
+  </nav>
+
+  <main id="content">
+    <!-- Paragraph sections -->
+  </main>
+</div>
+
+<div class="footer">© 2025 Study Guide • Scriptures quoted from the New World Translation (jw.org)</div>
+
+<script>
+// Data for 20 paragraphs. For each: number, question, answer, scriptures (array of {ref, text, app}), lesson, action.
+const data = [
+  {
+    n:1,
+    q:"Why did Jehovah create us with the ability to think, learn, and display wisdom?",
+    a:"He wants us to find the knowledge of God and serve him with our power of reason.",
+    scriptures:[
+      {ref:"Proverbs 2:1-5", text:`My son, if you accept my sayings and treasure up my commandments, so that you incline your ear to wisdom and apply your heart to understanding; if, moreover, you call out for discernment and raise your voice for understanding; if you keep seeking for it as for silver, and you keep searching for it as for hidden treasures; then you will understand the fear of Jehovah, and you will find the knowledge of God.`, app:"Pursue Bible wisdom intentionally each day."},
+      {ref:"Romans 12:1", text:`Therefore, I appeal to you by the compassions of God, brothers, to present your bodies as a living sacrifice, holy and acceptable to God, a sacred service with your power of reason.`, app:"Worship Jehovah thoughtfully—let choices reflect reasoned devotion."}
+    ],
+    lesson:"True worship engages our reasoning—Jehovah wants informed, heartfelt service.",
+    action:"Schedule a 20‑minute block this week to study one topic in the ‘Enjoy Life Forever!’ book and note one actionable change."
+  },
+  {
+    n:2,
+    q:"What limitations do we have, and how does accepting them help us?",
+    a:"We cannot grasp all that the Almighty knows; recognizing our limits fosters humility and trust that Jehovah will reveal what we need.",
+    scriptures:[
+      {ref:"Job 37:23-24", text:`The Almighty—we cannot find him; he is great in power; he will not violate justice and abundant righteousness. Therefore people should fear him; he does not regard any who are wise in their own eyes.`, app:"Let humility shape decisions when answers are unclear."},
+      {ref:"Job 42:3-6", text:`“Who is this who is obscuring counsel without knowledge?” Therefore I talked but did not understand things too wonderful for me, which I do not know. “Hear, please, and I will speak. I will question you, and you inform me.” By hearsay I have heard of you, but now my own eye does see you. That is why I take back what I said, and I repent in dust and ashes.`, app:"Allow correction from God’s Word to reshape your thinking."},
+      {ref:"Proverbs 2:6", text:`For Jehovah himself gives wisdom; from his mouth come knowledge and discernment.`, app:"Pray for wisdom before major choices."}
+    ],
+    lesson:"Humility opens the way for Jehovah’s guidance.",
+    action:"Before making one pending decision, pray and read one related Bible principle first."
+  },
+  {
+    n:3,
+    q:"What will this article discuss?",
+    a:"It will examine things we do not know, why that is beneficial, and how trusting Jehovah anchors us.",
+    scriptures:[
+      {ref:"Job 37:16", text:`Do you know how the clouds are balanced, the wonderful works of the One perfect in knowledge?`, app:"Acknowledge Jehovah’s superior knowledge to quiet anxiety."}
+    ],
+    lesson:"Trust grows when we admit our limits and focus on what Jehovah reveals.",
+    action:"List two uncertainties you face and beside each, write one thing you do know about Jehovah."
+  },
+  {
+    n:4,
+    q:"What is something we do not know regarding the end?",
+    a:"No one on earth knows the day and hour when the end will come; Jehovah keeps the timing in his jurisdiction.",
+    scriptures:[
+      {ref:"Matthew 24:36", text:`Concerning that day and hour nobody knows, neither the angels of the heavens nor the Son, but only the Father.`, app:"Avoid date‑setting or speculation; stay steady in worship."},
+      {ref:"Acts 1:6-7", text:`So when they had assembled, they asked him: “Lord, are you restoring the kingdom to Israel at this time?” He said to them: “It does not belong to you to know the times or seasons that the Father has placed in his own jurisdiction.”`, app:"Respect Jehovah’s right to set the timing."}
+    ],
+    lesson:"Jehovah alone sets the timetable.",
+    action:"Refrain from sharing any speculative timelines; share Kingdom hope instead."
+  },
+  {
+    n:5,
+    q:"How might not knowing the timing affect us?",
+    a:"Waiting can tempt us to impatience or discouragement and may invite ridicule from others.",
+    scriptures:[
+      {ref:"2 Peter 3:3-4", text:`First of all know this, that in the last days ridiculers will come with their ridicule, proceeding according to their own desires and saying: “Where is this promised presence of his? Why, from the day our forefathers fell asleep in death, all things are continuing exactly as from creation’s beginning.”`, app:"Expect ridicule; let it strengthen resolve, not weaken it."}
+    ],
+    lesson:"Delay tests motives; endurance refines faith.",
+    action:"Encourage someone who has grown tired by sharing 2 Peter 3:3,4 with them this week."
+  },
+  {
+    n:6,
+    q:"Why is it good that we do not know the date of the end?",
+    a:"It proves we serve Jehovah out of love, not merely to meet a deadline; we focus on what that day will accomplish.",
+    scriptures:[
+      {ref:"2 Peter 3:11-12", text:`Since all these things are to be dissolved in this way, consider what sort of people you ought to be in holy acts of conduct and deeds of godly devotion, as you await and keep close in mind the presence of the day of Jehovah, through which the heavens will be destroyed in flames and the elements will melt in the intense heat.`, app:"Let anticipation produce holy conduct—not complacency."}
+    ],
+    lesson:"Uncertainty refines motive; love drives steady obedience.",
+    action:"Choose one ‘holy act’ to improve (e.g., family worship, return visits) and log progress for 7 days."
+  },
+  {
+    n:7,
+    q:"What do we know that anchors us now?",
+    a:"The last days began in 1914; Jehovah’s work is to preach the good news worldwide.",
+    scriptures:[
+      {ref:"Zephaniah 1:14", text:`The great day of Jehovah is near. It is near and it is approaching very quickly.`, app:"Live with urgency in spiritual priorities."},
+      {ref:"Matthew 24:14", text:`And this good news of the Kingdom will be preached in all the inhabited earth for a witness to all the nations, and then the end will come.`, app:"Share in the preaching work zealously."}
+    ],
+    lesson:"Confidence in prophecy translates into action—preaching.",
+    action:"Set and complete one specific witnessing goal (e.g., place one tract or start one Bible conversation)."
+  },
+  {
+    n:8,
+    q:"What is meant by “the work of the true God”?",
+    a:"It refers to what Jehovah causes or allows to happen to accomplish his will—often beyond our comprehension.",
+    scriptures:[
+      {ref:"Ecclesiastes 11:5", text:`Just as you do not know how the spirit operates in the bones of the child inside a pregnant woman, so you do not know the work of the true God, who does all things.`, app:"Accept that not all of Jehovah’s methods are revealed now."},
+      {ref:"Psalm 37:5", text:`Commit your way to Jehovah; rely on him, and he will act.`, app:"Entrust outcomes to Jehovah after doing your part."}
+    ],
+    lesson:"Limited understanding invites fuller trust.",
+    action:"Identify one life area to ‘commit to Jehovah’ in prayer and write what action you will take today."
+  },
+  {
+    n:9,
+    q:"What challenges arise because we do not know how Jehovah will act?",
+    a:"Indecision or hesitation to make sacrifices; doubts when goals or results don’t match expectations.",
+    scriptures:[
+      {ref:"Psalm 127:1", text:`Unless Jehovah builds the house, it is in vain that its builders work hard on it.`, app:"Measure success by faithfulness, not numbers."}
+    ],
+    lesson:"Jehovah—not metrics—determines true success.",
+    action:"Review one theocratic goal; redefine success as faithfulness and effort."
+  },
+  {
+    n:10,
+    q:"How does uncertainty help us develop qualities?",
+    a:"It fosters humility and modesty, teaching us to rely on Jehovah and give him the praise.",
+    scriptures:[
+      {ref:"Isaiah 55:8-9", text:`“For my thoughts are not your thoughts, and your ways are not my ways,” declares Jehovah. “For as the heavens are higher than the earth, so my ways are higher than your ways and my thoughts than your thoughts.”`, app:"Yield to Jehovah’s higher viewpoint."},
+      {ref:"1 Corinthians 3:7", text:`So neither is the one who plants anything nor is the one who waters, but God who makes it grow.`, app:"Credit growth to Jehovah, not ourselves."},
+      {ref:"Isaiah 26:12", text:`O Jehovah, you will grant us peace, because everything we have done you have accomplished for us.`, app:"Thank Jehovah for results—he empowers our efforts."},
+      {ref:"Acts 16:6-10", text:`They traveled through Phrygia and the region of Galatia, because they were forbidden by the holy spirit to speak the word in the province of Asia. ... During the night a vision appeared to Paul: a Macedonian man was standing there and pleading with him: “Come over to Macedonia and help us.”`, app:"Be flexible when Jehovah redirects plans."}
+    ],
+    lesson:"Humility and flexibility invite Jehovah’s guidance.",
+    action:"Note one plan you’ll hold loosely this week, remaining open to the congregation’s needs."
+  },
+  {
+    n:11,
+    q:"What do we know that helps us trust?",
+    a:"Jehovah is loving, just, and wise; he values our service and rewards loyalty.",
+    scriptures:[
+      {ref:"Hebrews 11:6", text:`Moreover, without faith it is impossible to please God, for whoever approaches God must believe that he exists and that he becomes the rewarder of those earnestly seeking him.`, app:"Approach Jehovah in prayer expecting help and reward."}
+    ],
+    lesson:"Confidence in Jehovah’s qualities fuels perseverance.",
+    action:"Write a prayer specifically thanking Jehovah for one way he ‘rewarded’ your faith recently."
+  },
+  {
+    n:12,
+    q:"What key uncertainty does James highlight about tomorrow?",
+    a:"We don’t know what our life will be tomorrow; time and unexpected events affect us.",
+    scriptures:[
+      {ref:"James 4:13-14", text:`Come, now, you who say: “Today or tomorrow we will travel to this city and will spend a year there, and do business and make profits,” whereas you do not know what your life will be tomorrow. For you are a mist that appears for a little while and then disappears.`, app:"Plan with humility; life is fragile and short."},
+      {ref:"Ecclesiastes 9:11", text:`I have seen something further under the sun: The swift do not always win the race, nor do the mighty win the battle, nor do the wise always have food, nor do the intelligent always have riches, nor do the learned always have success, because time and unexpected events overtake them all.`, app:"Expect detours; trust Jehovah when plans change."}
+    ],
+    lesson:"Unpredictability is normal—faith steadies us.",
+    action:"Add ‘If Jehovah wills’ to one plan and pray about it before acting (James 4:15)."
+  },
+  {
+    n:13,
+    q:"How can uncertainty affect our emotions?",
+    a:"We may worry, feel grief or frustration from sudden events, or become discouraged when expectations are unmet.",
+    scriptures:[
+      {ref:"Proverbs 13:12", text:`Expectation postponed makes the heart sick, but a desire realized is a tree of life.`, app:"Guard your heart; defer nonessential expectations."}
+    ],
+    lesson:"Unchecked expectations drain joy; lean on Jehovah for balance.",
+    action:"List one postponed expectation and replace it with a spiritual goal you can reach now."
+  },
+  {
+    n:14,
+    q:"On what does lasting happiness depend?",
+    a:"Not on knowing the future but on seeking Jehovah’s guidance and obeying him.",
+    scriptures:[
+      {ref:"Jeremiah 10:23", text:`I well know, O Jehovah, that man’s way does not belong to him. It does not belong to man who is walking even to direct his step.`, app:"Consult Jehovah rather than self‑reliance."},
+      {ref:"James 4:15", text:`Instead, you should say: “If Jehovah wills, we will live and do this or that.”`, app:"Make ‘If Jehovah wills’ a habit in planning."}
+    ],
+    lesson:"Obedience—not foresight—produces durable joy.",
+    action:"Pray for guidance about one decision; write the principle that guided your choice."
+  },
+  {
+    n:15,
+    q:"What future certainties has Jehovah promised?",
+    a:"Everlasting life and the fulfillment of all his promises—nothing can thwart his purpose or love for us.",
+    scriptures:[
+      {ref:"Titus 1:2", text:`hoping in the everlasting life that God, who cannot lie, promised long ago.`, app:"Treat God’s promises as guaranteed realities."},
+      {ref:"Isaiah 46:10", text:`From the beginning I foretell the outcome, and from long ago the things that have not yet been done. I say, ‘My decision will stand, and I will do whatever I please.’`, app:"Rest in Jehovah’s unstoppable purpose."},
+      {ref:"Romans 8:35-39", text:`Who will separate us from the love of the Christ? ... For I am convinced that neither death nor life nor angels nor governments nor things now here nor things to come nor powers nor height nor depth nor any other creation will be able to separate us from God’s love that is in Christ Jesus our Lord.`, app:"Let Jehovah’s love silence fear about tomorrow."},
+      {ref:"Jeremiah 17:7-8", text:`Blessed is the man who trusts in Jehovah, whose confidence is in Jehovah. He will become like a tree planted by the water...`, app:"Deepen trust through regular spiritual routines."}
+    ],
+    lesson:"Jehovah’s purpose and love are immovable anchors.",
+    action:"Memorize Romans 8:38,39; recite it when anxiety rises."
+  },
+  {
+    n:16,
+    q:"What does Psalm 139 reveal about Jehovah’s knowledge of us?",
+    a:"Jehovah knows how we are made, what shapes us, and why we act; his care surrounds us constantly.",
+    scriptures:[
+      {ref:"Psalm 139:1-6", text:`O Jehovah, you have searched through me, and you know me. You know when I sit down and when I rise up. You discern my thoughts from afar... Such knowledge is beyond me. It is too high for me to reach.`, app:"Live transparently before Jehovah—he already knows and cares."}
+    ],
+    lesson:"Jehovah’s intimate knowledge brings comfort, not fear.",
+    action:"Write a private note to Jehovah about one feeling you have struggled to express."
+  },
+  {
+    n:17,
+    q:"Why might it be hard to accept that Jehovah knows us so well?",
+    a:"Past experiences or beliefs may distort our view; we may feel unworthy or wonder whether change is possible.",
+    scriptures:[
+      {ref:"Psalm 38:18, 21", text:`I readily confess my error; I am full of anxiety because of my sin... Do not abandon me, O Jehovah. O my God, do not remain far from me.`, app:"Tell Jehovah your feelings, even when ashamed."}
+    ],
+    lesson:"Jehovah welcomes honest prayers from imperfect people.",
+    action:"Pray Psalm 38:21 in your own words tonight."
+  },
+  {
+    n:18,
+    q:"How do we benefit by accepting Jehovah knows us better than we do?",
+    a:"We gain confidence that he sees our potential and loves us despite flaws, motivating joyful service.",
+    scriptures:[
+      {ref:"Romans 7:15", text:`For what I am doing I do not understand. For I do not practice what I wish, but I do what I hate.`, app:"Acknowledge inner struggles while pursuing obedience."}
+    ],
+    lesson:"Jehovah’s insight fuels compassionate self‑view and steady growth.",
+    action:"Identify one strength Jehovah sees in you; use it in ministry this week."
+  },
+  {
+    n:19,
+    q:"What do we know for certain about Jehovah’s view of us?",
+    a:"Jehovah is love; by the ransom he shows confidence that we can succeed, and he is greater than our condemning hearts.",
+    scriptures:[
+      {ref:"1 John 4:8", text:`Whoever does not love has not come to know God, because God is love.`, app:"Imitate Jehovah’s love in daily interactions."},
+      {ref:"Romans 7:24-25", text:`Miserable man that I am! Who will rescue me from the body undergoing this death? Thanks to God through Jesus Christ our Lord!`, app:"Lean on the ransom, not perfectionism."},
+      {ref:"1 John 3:19-20", text:`By this we will know that we originate with the truth, and we will assure our hearts before him regarding whatever our hearts may condemn us in, because God is greater than our hearts and knows all things.`, app:"Let Jehovah’s greater knowledge quiet self‑condemnation."}
+    ],
+    lesson:"Jehovah’s love and the ransom prove we can please him despite imperfection.",
+    action:"When self‑criticizing thoughts arise, read 1 John 3:19‑20 aloud."
+  },
+  {
+    n:20,
+    q:"How does modestly accepting our limits reduce anxiety?",
+    a:"Jehovah has not withheld any necessary information; focusing on what matters shows trust in the One perfect in knowledge.",
+    scriptures:[
+      {ref:"Job 36:4", text:`For truly my words are not false; the One perfect in knowledge is with you.`, app:"Anchor confidence in Jehovah’s perfect knowledge."},
+      {ref:"Ecclesiastes 3:11", text:`He has made everything beautiful in its time. He has even put eternity in their heart; yet mankind will never find out the work that the true God has made from start to finish.`, app:"Be content with God’s timing and partial understanding."}
+    ],
+    lesson:"Trusting Jehovah frees us to focus on what we can control—faithful service.",
+    action:"Choose one anxiety trigger; replace the ‘what if’ thought with a scripture from this guide."
+  }
+];
+
+// Review questions data
+const reviews = [
+  {
+    q:"How do we benefit by modestly accepting that we do not know when the end will come?",
+    from:"Paragraphs 4–7",
+    a:"We prove our love-based motive, avoid speculation, and focus on holy conduct and the preaching work while trusting Jehovah’s timing.",
+    scriptures:[
+      {ref:"Matthew 24:36", text:`Concerning that day and hour nobody knows, neither the angels of the heavens nor the Son, but only the Father.`, app:"Stay ready every day rather than chasing dates."},
+      {ref:"2 Peter 3:11-12", text:`Since all these things are to be dissolved, consider what sort of people you ought to be in holy acts of conduct and deeds of godly devotion, as you await and keep close in mind the presence of the day of Jehovah.`, app:"Let hope shape conduct."},
+      {ref:"Matthew 24:14", text:`This good news of the Kingdom will be preached in all the inhabited earth... and then the end will come.`, app:"Keep busy in the preaching work."}
+    ],
+    lesson:"Love and obedience—not a countdown—define faithful service.",
+    action:"Set a realistic weekly share goal (e.g., one extra hour or one meaningful return visit)."
+  },
+  {
+    q:"How do we benefit by modestly accepting that we do not know what will happen tomorrow?",
+    from:"Paragraphs 12–15",
+    a:"We plan with humility, guard our joy, and root our happiness in seeking Jehovah’s guidance. We rest in his unbreakable promises and love.",
+    scriptures:[
+      {ref:"James 4:13-15", text:`You who say, “Today or tomorrow we will travel...” whereas you do not know what your life will be tomorrow... Instead, you should say: “If Jehovah wills, we will live and do this or that.”`, app:"Make ‘If Jehovah wills’ part of your vocabulary."},
+      {ref:"Ecclesiastes 9:11", text:`Time and unexpected events overtake them all.`, app:"Expect detours; maintain trust."},
+      {ref:"Romans 8:38-39", text:`Neither death nor life... nor any other creation will be able to separate us from God’s love that is in Christ Jesus our Lord.`, app:"Fight anxiety with the certainty of God’s love."}
+    ],
+    lesson:"Humble planning and confidence in Jehovah bring durable peace.",
+    action:"Start each day with a brief prayer dedicating your plans to Jehovah (Prov. 3:5,6)."
+  },
+  {
+    q:"How do we benefit by modestly accepting that we cannot fully comprehend how well Jehovah knows us?",
+    from:"Paragraphs 16–19",
+    a:"Confidence grows that Jehovah sees our motives, understands our struggles, and loves us—freeing us from paralyzing self‑condemnation.",
+    scriptures:[
+      {ref:"Psalm 139:1-6", text:`O Jehovah, you have searched through me, and you know me... Such knowledge is beyond me.`, app:"Open your heart in prayer; he already knows."},
+      {ref:"1 John 3:19-20", text:`God is greater than our hearts and knows all things.`, app:"Let Jehovah’s view override harsh self‑judgment."},
+      {ref:"Romans 7:24-25", text:`Miserable man that I am!... Thanks to God through Jesus Christ our Lord!`, app:"Lean on the ransom when you stumble."}
+    ],
+    lesson:"Jehovah’s intimate knowledge is comforting, not condemning.",
+    action:"Write one affirmation grounded in these verses and read it before service this week."
+  }
+];
+
+function render(){
+  // Build nav
+  const ul = document.getElementById('navlist');
+  ul.innerHTML = data.map(p => (
+    `<li><a class="navlink" href="#p${p.n}"><strong>Paragraph ${p.n}</strong><small>${escapeHtml(p.q)}</small></a></li>`
+  )).join('');
+
+  // Build sections
+  const main = document.getElementById('content');
+  main.innerHTML = data.map(p => sectionHtml(p)).join('') + reviewHtml();
+}
+function sectionHtml(p){
+  return `
+  <section class="card" id="p${p.n}">
+    <h2>Paragraph ${p.n}</h2>
+    <div class="meta">Question: <span class="badge">${escapeHtml(p.q)}</span></div>
+    <div class="grid">
+      <div class="block"><h3>Answer</h3><div>${escapeHtml(p.a)}</div></div>
+      <div class="block"><h3>Supporting Scriptures</h3>
+        ${p.scriptures.map(s => `
+          <div class="scripture"><strong>${escapeHtml(s.ref)}</strong><br>${escapeHtml(s.text)}
+          <div class="ref"><span class="app">Application</span>: ${escapeHtml(s.app)}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="block"><h3>Lessons Learned</h3><div>${escapeHtml(p.lesson)}</div></div>
+      <div class="block"><h3>Call to Action</h3><div>${escapeHtml(p.action)}</div></div>
+    </div>
+  </section>`;
+}
+function reviewHtml(){
+  return `
+  <section class="card" id="review">
+    <h2>Review Questions</h2>
+    ${reviews.map((r, i) => `
+      <div class="block">
+        <h3>${i+1}. ${escapeHtml(r.q)}</h3>
+        <div class="meta">From: ${escapeHtml(r.from)}</div>
+        <p><strong>Answer:</strong> ${escapeHtml(r.a)}</p>
+        <h4>Supporting Scriptures</h4>
+        ${r.scriptures.map(s => `
+          <div class="scripture"><strong>${escapeHtml(s.ref)}</strong><br>${escapeHtml(s.text)}
+          <div class="ref"><span class="app">Application</span>: ${escapeHtml(s.app)}</div>
+          </div>
+        `).join('')}
+        <h4>Lesson Learned</h4>
+        <p>${escapeHtml(r.lesson)}</p>
+        <h4>Call to Action</h4>
+        <p>${escapeHtml(r.action)}</p>
+      </div>
+    `).join('')}
+  </section>`;
+}
+function escapeHtml(str){
+  return String(str).replace(/[&<>]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[s]));
+}
+function filterNav(q){
+  q = q.toLowerCase();
+  document.querySelectorAll('#navlist li').forEach(li => {
+    const t = li.textContent.toLowerCase();
+    li.style.display = t.includes(q) ? "" : "none";
+  });
+}
+render();
+</script>
+</body>
+</html>
